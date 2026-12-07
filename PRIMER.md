@@ -52,7 +52,7 @@ im Kern; (4) jede Option heißt in allen Sprachen gleich (snake_case).
 | Gleichheit über Sprachen | gemeinsame Gold-Dateien (romanempire, potterlimes), Toleranz 1e-4, Vorzeichen: größter Betrag je Achse positiv | 2026-12-07 |
 | Ordnername des R-Pakets | `r-package/` (nicht `r/`), weil `R/` mit den Altskripten unter Windows nicht von `r/` zu unterscheiden wäre | 2026-12-07 Vorschlag |
 | Tags und Changelog | rückwirkende Tags `v0.0.1` (2021-05-27, 5a6ef38), `v0.0.2` (2022-07-29, d6adefc), `v0.1.0` (Commit nach der CI-Korrektur); Changelog aus der Git-Historie, Sophie liest gegen; Sophie C. Schmidt als Autorin | 2026-12-07 |
-| Browser-Demo | Seite in `docs/` (GitHub Pages aus `/docs`), zweisprachig EN/DE in der Optik der Engine, alle Optionen als Formular, Ein-/Ausgabe per Datei, Text oder Drag-and-drop, 2D-Plot als SVG, AGT zum Herunterladen. Das JS-Modul liegt als **Kopie** in `docs/assets/`, erzeugt von `tools/sync_docs.py`; Node-Test und CI prüfen, dass sie dem Original gleicht | 2026-12-07 |
+| Browser-Demo | Seite in `docs/` (GitHub Pages aus `/docs`), zweisprachig EN/DE in der Optik der Engine, alle Optionen als Formular, Ein-/Ausgabe per Datei, Text oder Drag-and-drop, 2D-Plot als SVG, AGT zum Herunterladen. Gestaltung (Kopfzeile, Menü, Palette, Roboto, Hell/Dunkel, Sprachumschalter) **kopiert aus alligator-engine** (`docs/assets/palette.css`, `site.css`, `site.js`, `docs/vendor/roboto/`, Stand v0.15.0); Start immer auf Englisch. Das JS-Modul liegt als **Kopie** in `docs/assets/`, erzeugt von `tools/sync_docs.py`; Node-Test und CI prüfen, dass sie dem Original gleicht | 2026-12-07 |
 | Provenienz | `software.name = alligator-ca`, eigene Version, `software.language` je Sprache | 2026-12-07 Vorschlag |
 
 # Teil B — Übersicht

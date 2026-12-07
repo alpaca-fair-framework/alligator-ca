@@ -10,13 +10,7 @@ const EXAMPLES = {
 };
 
 function lang() {
-  return document.documentElement.lang;
-}
-function setLang(value) {
-  document.documentElement.lang = value;
-  try { localStorage.setItem("alligator-ca-lang", value); } catch { /* storage may be blocked */ }
-  document.querySelectorAll("[data-ph-en]").forEach((el) => { el.placeholder = el.dataset[value === "de" ? "phDe" : "phEn"]; });
-  $("lang-toggle").textContent = value === "de" ? "English" : "Deutsch";
+  return document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 }
 const t = (en, de) => (lang() === "de" ? de : en);
 
@@ -164,13 +158,9 @@ function wireDrop(zone, target) {
 }
 
 function init() {
-  let stored = null;
-  try { stored = localStorage.getItem("alligator-ca-lang"); } catch { /* blocked */ }
-  const asked = new URLSearchParams(location.search).get("lang");
-  const guess = (navigator.language || "en").startsWith("de") ? "de" : "en";
-  setLang(asked === "de" || asked === "en" ? asked : stored || guess);
   $("version").textContent = VERSION;
-  $("lang-toggle").addEventListener("click", () => { setLang(lang() === "de" ? "en" : "de"); run(); });
+  // site.js (from alligator-engine) owns the language and the theme buttons and tells us when the language changes
+  document.addEventListener("alpaka-lang", run);
   wireDrop($("drop-counts"), "counts");
   wireDrop($("drop-dates"), "dates");
   document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => loadExample(b.dataset.example)));

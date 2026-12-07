@@ -9,6 +9,7 @@ repository, formerly `RGZM/alligator-ca`, now `alpaca-fair-framework/alligator-c
 ### Added
 
 * Browser demo in `docs/` (GitHub Pages): counts and dates in, all options of the specification, summary, 2D plot, AGT file for download; English and German.
+* The page uses the design of alligator-engine (header, menu, palette, fonts, light and dark mode, language switch) and starts in English.
 * `tools/sync_docs.py` copies the JavaScript module and the examples into `docs/`; the CI run checks that nothing drifts. Node tests for the page's plot and copies.
 
 ## [0.1.0] – 2026-12-07

@@ -5,27 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alligator-ca: correspondence analysis to AGT in your browser</title>
 <meta name="description" content="Step 1 of the Alligator in the browser: a table of counts and a list of dates become an AGT file. Nothing is sent anywhere.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="assets/img/alligator-small.png">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/demo.css">
+<script src="assets/site.js"></script>
 </head>
 <body>
-<header class="bar"><div class="in">
-<h1>alligator-ca <small>v<span id="version"></span></small> &middot; <span data-l="en">Correspondence analysis &rarr; AGT</span><span data-l="de">Korrespondenzanalyse &rarr; AGT</span></h1>
-<a href="https://github.com/alpaca-fair-framework/alligator-ca">GitHub</a>
-<a href="https://github.com/alpaca-fair-framework/alligator-ca/blob/main/spec/SPEC.md" data-l="en">Specification</a><a href="https://github.com/alpaca-fair-framework/alligator-ca/blob/main/spec/SPEC.md" data-l="de">Spezifikation</a>
-<a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>
-<button type="button" id="lang-toggle" aria-label="Language">Deutsch</button>
+<header class="site"><div class="in">
+<a class="brand" href="./"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR-CA</a>
+<a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
+<button type="button" class="theme" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
 </div></header>
+<nav class="menu" aria-label="Pages"><div class="box"><div class="row r1"><span class="cat"><span data-l="en">Step 1</span><span data-l="de">Schritt 1</span></span><a href="./" aria-current="page"><span data-l="en">Browser demo</span><span data-l="de">Browser-Demo</span></a><a href="https://github.com/alpaca-fair-framework/alligator-ca/blob/main/spec/SPEC.md"><span data-l="en">Specification</span><span data-l="de">Spezifikation</span></a><a href="https://github.com/alpaca-fair-framework/alligator-ca"><span data-l="en">Source: R, Python, JavaScript</span><span data-l="de">Quelltext: R, Python, JavaScript</span></a></div><div class="row r2"><span class="cat"><span data-l="en">Next</span><span data-l="de">Weiter</span></span><a href="https://alpaca-fair-framework.github.io/alligator-engine/"><span data-l="en">Step 2: alligator-engine</span><span data-l="de">Schritt 2: alligator-engine</span></a><a href="https://alpaca-fair-framework.github.io/amt-engine/"><span data-l="en">Step 3: AMT.engine</span><span data-l="de">Schritt 3: AMT.engine</span></a></div></div></nav>
+
 <main>
-<p class="note" data-l="en">Step 1 of the Alligator: a table of counts (types by units) and the dates of some of them become an <b>AGT file</b>, the input of step 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Everything runs in your browser with the JavaScript version of alligator-ca; nothing is sent anywhere. The same method exists for R (RStudio) and Python.</p>
-<p class="note" data-l="de">Schritt 1 des Alligators: eine Zähltabelle (Typen mal Units) und die Datierungen einiger davon werden zu einer <b>AGT-Datei</b>, der Eingabe von Schritt 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Alles läuft in deinem Browser mit der JavaScript-Fassung von alligator-ca; nichts wird gesendet. Dieselbe Methode gibt es für R (RStudio) und Python.</p>
+<h1>alligator-ca <span class="note">v<span id="version"></span> &middot; <span data-l="en">correspondence analysis &rarr; AGT</span><span data-l="de">Korrespondenzanalyse &rarr; AGT</span></span></h1>
+<p class="lead" data-l="en">Step 1 of the Alligator: a table of counts (types by units) and the dates of some of them become an <b>AGT file</b>, the input of step 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Everything runs in your browser with the JavaScript version of alligator-ca; nothing is sent anywhere. The same method exists for R (RStudio) and Python.</p>
+<p class="lead" data-l="de">Schritt 1 des Alligators: eine Zähltabelle (Typen mal Units) und die Datierungen einiger davon werden zu einer <b>AGT-Datei</b>, der Eingabe von Schritt 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Alles läuft in deinem Browser mit der JavaScript-Fassung von alligator-ca; nichts wird gesendet. Dieselbe Methode gibt es für R (RStudio) und Python.</p>
 
 <h2><span data-l="en">1 Input</span><span data-l="de">1 Eingabe</span></h2>
 <div class="row">
 <span data-l="en">Examples:</span><span data-l="de">Beispiele:</span>
-<button type="button" class="btn alt" data-example="romanempire">romanempire</button>
-<button type="button" class="btn alt" data-example="potterlimes">potterlimes</button>
-<button type="button" class="btn alt" id="clear"><span data-l="en">Clear</span><span data-l="de">Leeren</span></button>
+<button type="button" class="btn-s" data-example="romanempire">romanempire</button>
+<button type="button" class="btn-s" data-example="potterlimes">potterlimes</button>
+<button type="button" class="btn-s" id="clear"><span data-l="en">Clear</span><span data-l="de">Leeren</span></button>
 <label><span data-l="en">Name of the data set</span><span data-l="de">Name des Datensatzes</span> <input type="text" id="name" placeholder="mydata" size="16"></label>
 </div>
 <div class="grid">
@@ -34,14 +38,14 @@
 <p class="note" data-l="en">List (type, unit, count) or matrix; drop a file, choose one or paste.</p>
 <p class="note" data-l="de">Liste (Typ, Unit, Anzahl) oder Matrix; Datei hierher ziehen, auswählen oder einfügen.</p>
 <textarea id="counts" spellcheck="false" aria-label="counts" wrap="off"></textarea>
-<div class="row"><label class="btn alt"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
+<div class="row"><label class="btn-s"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
 </div>
 <div class="drop" id="drop-dates">
 <h3><span data-l="en">Dates</span><span data-l="de">Datierungen</span></h3>
 <p class="note" data-l="en">Header <code>name,from,to,fixed</code>. Leave empty to get a form to fill in.</p>
 <p class="note" data-l="de">Kopfzeile <code>name,from,to,fixed</code>. Leer lassen ergibt ein auszufüllendes Formular.</p>
 <textarea id="dates" spellcheck="false" aria-label="dates" wrap="off"></textarea>
-<div class="row"><label class="btn alt"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
+<div class="row"><label class="btn-s"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
 </div>
 </div>
 
@@ -63,7 +67,7 @@
 <label><span data-l="en">Decimals of the coordinates</span><span data-l="de">Nachkommastellen der Koordinaten</span><input type="number" id="precision" min="0" max="10" value="4"></label>
 <label class="inline"><input type="checkbox" id="embed" checked> <span data-l="en">Append the provenance record</span><span data-l="de">Provenienz-Block anhängen</span></label>
 </div>
-<div class="row"><button type="button" class="btn run" id="run"><span data-l="en">Run the correspondence analysis</span><span data-l="de">Korrespondenzanalyse durchführen</span></button>
+<div class="row"><button type="button" class="btn-s go" id="run"><span data-l="en">Run the correspondence analysis</span><span data-l="de">Korrespondenzanalyse durchführen</span></button>
 <span class="note" data-l="en">The result updates as you change an input or a setting.</span><span class="note" data-l="de">Das Ergebnis folgt jeder Änderung an Eingabe oder Einstellung.</span></div>
 </fieldset>
 
@@ -72,17 +76,18 @@
 
 <div id="result" hidden>
 <h2><span data-l="en">3 Result</span><span data-l="de">3 Ergebnis</span></h2>
-<div class="grid">
 <div class="card"><table class="sum" id="summary"></table>
 <div id="dropped-box" hidden><details><summary id="dropped-sum"></summary><ul id="dropped"></ul></details></div></div>
-<div class="card" id="plot-card"><div id="plot"></div><div class="row"><button type="button" class="btn alt" id="dl-svg"><span data-l="en">Download SVG</span><span data-l="de">SVG herunterladen</span></button></div></div>
-</div>
+<div class="card" id="plot-card"><div id="plot"></div><div class="row"><button type="button" class="btn-s" id="dl-svg"><span data-l="en">Download SVG</span><span data-l="de">SVG herunterladen</span></button><span class="note" data-l="en">Hover a point for its name; names are shown for up to 80 points.</span><span class="note" data-l="de">Mit der Maus über einen Punkt: sein Name; Namen stehen bei bis zu 80 Punkten im Plot.</span></div></div>
 <h3 id="agt-title"></h3>
 <pre id="agt"></pre>
-<div class="row"><button type="button" class="btn" id="dl-agt"></button></div>
+<div class="row"><button type="button" class="btn-s" id="dl-agt"></button></div>
 </div>
 </main>
-<footer><span data-l="en">MIT licence &middot; LEIZA &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; coordinates agree with the Python and R versions within 1e-4 (golden files).</span><span data-l="de">MIT-Lizenz &middot; LEIZA &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; Koordinaten stimmen mit der Python- und R-Fassung auf 1e-4 überein (Gold-Dateien).</span></footer>
+<footer class="site">
+<p data-l="en">MIT License &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; design and fonts from <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-ca">GitHub</a> &middot; coordinates agree with the Python and R versions within 1e-4 (golden files)</p>
+<p data-l="de">MIT-Lizenz &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; Gestaltung und Schrift aus <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-ca">GitHub</a> &middot; Koordinaten stimmen mit der Python- und R-Fassung auf 1e-4 &uuml;berein (Gold-Dateien)</p>
+</footer>
 <script type="module" src="assets/demo.js"></script>
 </body>
 </html>
