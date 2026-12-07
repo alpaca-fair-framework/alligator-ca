@@ -8,6 +8,7 @@ repository, formerly `RGZM/alligator-ca`, now `alpaca-fair-framework/alligator-c
 
 ### Added
 
+* R package ready for CRAN: testthat tests (golden files, cross-check against `ca` and `FactoMineR`), a vignette, `NEWS.md`, `README.md`, `.Rbuildignore`. The golden files are copied into `r-package/inst/extdata/golden` by `tools/make_golden.py` (an R package cannot see `../golden`); `tests/golden.R` and `tests/crosscheck.R` are replaced by `tests/testthat/`.
 * Browser demo in `docs/` (GitHub Pages): counts and dates in, all options of the specification, summary, 2D plot, AGT file for download; English and German.
 * The page uses the design of alligator-engine (header, menu, palette, fonts, light and dark mode, language switch) and starts in English.
 * `tools/sync_docs.py` copies the JavaScript module and the examples into `docs/`; the CI run checks that nothing drifts. Node tests for the page's plot and copies.

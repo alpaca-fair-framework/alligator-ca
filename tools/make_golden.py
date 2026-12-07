@@ -4,6 +4,7 @@
 """
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -26,6 +27,21 @@ def main() -> None:
         (folder / f"expected-{case['name']}.agt").write_text(result["agt"], encoding="utf-8", newline="\n")
         print("wrote", folder.relative_to(ROOT) / f"expected-{case['name']}.agt")
     write_table(cases)
+    copy_for_r_package(cases)
+
+
+def copy_for_r_package(cases: list) -> None:
+    """r-package/inst/extdata/golden: a copy of the golden files, because an R package cannot see ../golden."""
+    target = ROOT / "r-package" / "inst" / "extdata" / "golden"
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir(parents=True)
+    shutil.copyfile(ROOT / "golden" / "cases.tsv", target / "cases.tsv")
+    for case in cases:
+        out = target / case["folder"]
+        out.mkdir(exist_ok=True)
+        for name in ("counts.csv", "dates.csv", f"expected-{case['name']}.agt"):
+            shutil.copyfile(ROOT / "golden" / case["folder"] / name, out / name)
+    print("wrote", target.relative_to(ROOT))
 
 
 def write_table(cases: list) -> None:

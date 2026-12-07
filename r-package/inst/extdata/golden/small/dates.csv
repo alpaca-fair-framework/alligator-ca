@@ -1,0 +1,8 @@
+name,from,to,fixed
+x,10,50,fixed
+y,40,90,fixed
+z,9999,9999,floating
+a,10,60,fixed
+b,9999,9999,floating
+c,20,80,fixed
+d,5,5,fixed

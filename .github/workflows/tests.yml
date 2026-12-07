@@ -9,7 +9,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e "python[test]" ruff
       - run: ruff check python tools
-      - run: python tools/make_golden.py && git diff --exit-code golden
+      - run: python tools/make_golden.py && git diff --exit-code golden r-package/inst/extdata
       - run: python tools/sync_docs.py && git diff --exit-code docs
       - run: cd python && pytest -q
   r:
@@ -17,9 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: r-lib/actions/setup-r@v2
-      - run: Rscript r-package/tests/golden.R
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r-package
+          extra-packages: any::rcmdcheck
+          dependencies: '"all"'
+      # NOT_CRAN: also run the cross-check against 'ca' and 'FactoMineR', which CRAN skips
       - run: R CMD build r-package && R CMD check --no-manual alligatorca_*.tar.gz
-        env: { _R_CHECK_FORCE_SUGGESTS_: "false" }
+        env: { NOT_CRAN: "true" }
   javascript:
     runs-on: ubuntu-latest
     steps:

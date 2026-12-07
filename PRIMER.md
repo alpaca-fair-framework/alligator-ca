@@ -63,7 +63,7 @@ im Kern; (4) jede Option heißt in allen Sprachen gleich (snake_case).
 | C2 | Verlinkung aus alligator-engine (README, Startseite, PRIMER) als Spin-off für Schritt 1 | offen |
 | C3 | alligator-engine nutzt `alligator_ca` statt eigener `ca.py` | offen |
 | C4 | Browser-Demo (GitHub Pages) mit dem JS-Modul | erledigt 2026-12-07 (Pages von Hand einschalten) |
-| C5 | R-Paket für CRAN vorbereiten (Vignette, testthat, `R CMD check` ohne Hinweise) | offen |
+| C5 | R-Paket für CRAN vorbereiten (Vignette, testthat, `R CMD check` ohne Hinweise) | umgesetzt (Einreichung bei CRAN noch nicht; ORCID und `cran-comments.md` vorher prüfen) |
 | C6 | Alte R-Skripte nach `legacy-r/` verschieben (`git mv R legacy-r`) | offen, nur von Hand |
 
 # Teil C — Die Schritte

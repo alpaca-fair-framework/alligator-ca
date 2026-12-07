@@ -58,7 +58,7 @@ type or unit that has a date. Without dates you get a form to fill in. See [`gol
 
     python tools/make_golden.py                      # only when the reference changes
     cd python && pip install -e .[test] && pytest
-    Rscript r-package/tests/golden.R && Rscript r-package/tests/crosscheck.R
+    R CMD build r-package && R CMD check --no-manual alligatorca_*.tar.gz     # testthat (golden files, cross-check) and vignette
     cd js && node --test
 
 ## History

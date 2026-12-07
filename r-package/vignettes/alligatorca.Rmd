@@ -1,0 +1,71 @@
+---
+title: "From a table of counts to an AGT file"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From a table of counts to an AGT file}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(alligatorca)
+```
+
+`alligatorca` is step 1 of the Alligator: a table of counts (types by units, for example pottery types by
+military sites) and the dates of some of the units become an **AGT file**, the input of the seriation to interval
+algebra in step 2 (`alligator-engine`). It is correspondence analysis after Benzecri in base R; the coordinates are
+those of `FactoMineR::CA()` and `ca::ca()`. The same method, with the same options, exists for Python and JavaScript
+(<https://github.com/alpaca-fair-framework/alligator-ca>), and all three are held to the same golden files.
+
+## One call
+
+The functions take the *text* of the tables, not file names. The example data are the Roman Empire data of
+`alligator-engine`.
+
+```{r one-call}
+dir <- system.file("extdata", "golden", "romanempire", package = "alligatorca")
+read <- function(file) paste(readLines(file.path(dir, file), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+result <- ca_counts_to_agt(read("counts.csv"), read("dates.csv"), ca_options(embed = FALSE), name = "romanempire")
+cat(result$agt)
+```
+
+`result` also holds the `summary` (inertia, eigenvalues, how many entries were kept) and `warnings`:
+
+```{r summary}
+str(result$summary[c("inertia", "eigenvalues")])
+result$warnings
+```
+
+## Options
+
+`ca_options()` lists every setting with its default; unknown names are an error, so a typo cannot go unnoticed.
+The settings are the same in all three languages (`spec/SPEC.md` in the repository).
+
+```{r options}
+names(ca_options())
+```
+
+The most used ones: `min_types` and `min_units` (drop rare types and units before the analysis), `layout`
+(`"list"` or `"matrix"`), `swap` (exchange type and unit), `coords` (write `"row"`, `"col"` or `"both"` points),
+`sign` (`"maxabs"` fixes the sign of every axis, so that the result is the same on every machine) and `embed`
+(append a provenance record with the SHA-256 of the inputs, but no clock).
+
+## Without dates
+
+Without a list of dates you get a form to fill in, with every point floating:
+
+```{r template}
+form <- ca_counts_to_agt(read("counts.csv"), "", ca_options())
+cat(utils::head(strsplit(form$dates_template, "\n")[[1]], 4), sep = "\n")
+```
+
+## Step by step
+
+The three steps are available one by one: `ca_read_table()`, `ca_analyse()` and `ca_build_agt()`.
+
+```{r steps}
+table <- ca_read_table(read("counts.csv"), ca_options())
+analysis <- ca_analyse(table, dims = 3, sign = "maxabs")
+round(analysis$analysis$eigenvalues, 4)
+```
