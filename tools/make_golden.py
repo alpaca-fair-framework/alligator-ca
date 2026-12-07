@@ -8,12 +8,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "python" / "src"))
-
-from alligator_ca import Options, counts_to_agt  # noqa: E402
 
 
 def main() -> None:
+    sys.path.insert(0, str(ROOT / "python" / "src"))
+    from alligator_ca import Options, counts_to_agt
+
     cases = json.loads((ROOT / "golden" / "cases.json").read_text(encoding="utf-8"))["cases"]
     for case in cases:
         folder = ROOT / "golden" / case["folder"]

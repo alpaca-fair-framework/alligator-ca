@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from alligator_ca import CaError, Options, analyse, counts_to_agt, read_table
 from alligator_ca.cli import main
 

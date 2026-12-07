@@ -3,6 +3,7 @@ Type: Package
 Title: Correspondence Analysis for the Alligator (Step 1)
 Version: 0.1.0
 Authors@R: c(person("Florian", "Thiery", role = c("aut", "cre"), email = "f.thiery@leiza.de"),
+             person("Sophie C.", "Schmidt", role = "aut", comment = "first R script that writes an AGT file (2021)"),
              person("Allard", "Mees", role = "ctb", comment = "R script of the ADP service this package is derived from"))
 Description: Turns a table of counts (types by units) and a list of dates into an AGT file,
     the input of the Alligator (seriation to interval algebra). Correspondence analysis

@@ -33,7 +33,7 @@ import json
 import math
 from dataclasses import dataclass, field
 
-from alligator_ca import __version__
+from alligator_ca._version import __version__
 
 SEPARATORS = {"tab": "\t", "comma": ",", "semicolon": ";", "space": " "}
 QUOTES = {"double": '"', "single": "'", "none": ""}

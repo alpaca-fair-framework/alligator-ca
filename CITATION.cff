@@ -2,12 +2,16 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "alligator-ca: correspondence analysis for the Alligator (step 1)"
 version: 0.1.0
+date-released: 2026-12-07
 type: software
 license: MIT
 repository-code: "https://github.com/alpaca-fair-framework/alligator-ca"
 authors:
   - family-names: Thiery
     given-names: Florian
+    affiliation: "LEIZA - Leibniz-Zentrum für Archäologie"
+  - family-names: Schmidt
+    given-names: Sophie C.
     affiliation: "LEIZA - Leibniz-Zentrum für Archäologie"
   - family-names: Mees
     given-names: Allard
