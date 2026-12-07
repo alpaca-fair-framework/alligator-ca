@@ -8,6 +8,7 @@ repository, formerly `RGZM/alligator-ca`, now `alpaca-fair-framework/alligator-c
 
 ### Added
 
+* Demo: the names in the plot are placed so that they do not cover each other or a marker and stay inside the plot (`placeLabels`); the links of the page to its own files carry a hash of the file (`?v=…`, written by `tools/sync_docs.py`), so a browser does not mix an old stylesheet with a new page.
 * R package ready for CRAN: testthat tests (golden files, cross-check against `ca` and `FactoMineR`), a vignette, `NEWS.md`, `README.md`, `.Rbuildignore`. The golden files are copied into `r-package/inst/extdata/golden` by `tools/make_golden.py` (an R package cannot see `../golden`); `tests/golden.R` and `tests/crosscheck.R` are replaced by `tests/testthat/`.
 * Browser demo in `docs/` (GitHub Pages): counts and dates in, all options of the specification, summary, 2D plot, AGT file for download; English and German.
 * The page uses the design of alligator-engine (header, menu, palette, fonts, light and dark mode, language switch) and starts in English.

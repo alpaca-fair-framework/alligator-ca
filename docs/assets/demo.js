@@ -1,5 +1,5 @@
-import { countsToAgt, defaultOptions, readTable, analyse, CaError, VERSION } from "./alligator-ca.mjs";
-import { scatterSvg } from "./plot.mjs";
+import { countsToAgt, defaultOptions, readTable, analyse, CaError, VERSION } from "./alligator-ca.mjs?v=9b5763a576";
+import { scatterSvg } from "./plot.mjs?v=6c6c3a773e";
 
 const $ = (id) => document.getElementById(id);
 const SEP = { tab: "\t", comma: ",", semicolon: ";", space: " " };
