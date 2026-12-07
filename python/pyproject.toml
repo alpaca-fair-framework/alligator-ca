@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alligator-ca"
+version = "0.1.0"
+description = "Correspondence analysis for the Alligator (step 1): a table of counts and a list of dates become an AGT file. No dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Florian Thiery" }, { name = "Allard Mees" }]
+keywords = ["correspondence analysis", "archaeology", "seriation", "alligator"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest", "numpy"]
+
+[project.scripts]
+alligator-ca = "alligator_ca.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alpaca-fair-framework/alligator-ca"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130

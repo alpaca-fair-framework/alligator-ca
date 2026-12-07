@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+node_modules/
+.Rproj.user/
+.Rhistory
+*.Rcheck/
+alligatorca_*.tar.gz

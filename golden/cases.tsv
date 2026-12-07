@@ -1,0 +1,5 @@
+folder	name	min_types	min_units	coords	weights	precision	swap	sign	skip_sign_check
+romanempire	romanempire	1	1	both	eigen	4	FALSE	maxabs	FALSE
+potterlimes	potterlimes	2	2	both	eigen	4	FALSE	maxabs	FALSE
+small	small	1	1	both	equal	3	FALSE	maxabs	FALSE
+small	small-rows	1	1	row	eigen	4	TRUE	none	TRUE

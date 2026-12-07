@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "note": "Each case is a folder with counts.csv and dates.csv, the options of the run and the expected AGT file (expected.agt, written by tools/make_golden.py from the Python version and checked in R against base svd(), and by hand against FactoMineR). Python, R and JavaScript must reproduce the data block within tolerance.",
+  "tolerance": {"coordinates": 0.00015, "eigenvalues": 0.0000015},
+  "cases": [
+    {"folder": "romanempire", "name": "romanempire", "options": {}},
+    {"folder": "potterlimes", "name": "potterlimes", "options": {"min_types": 2, "min_units": 2}},
+    {"folder": "small", "name": "small", "options": {"coords": "both", "weights": "equal", "precision": 3}},
+    {"folder": "small", "name": "small-rows", "options": {"coords": "row", "swap": true, "sign": "none"}, "skip_sign_check": true}
+  ]
+}

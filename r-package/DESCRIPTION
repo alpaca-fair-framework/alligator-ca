@@ -1,0 +1,18 @@
+Package: alligatorca
+Type: Package
+Title: Correspondence Analysis for the Alligator (Step 1)
+Version: 0.1.0
+Authors@R: c(person("Florian", "Thiery", role = c("aut", "cre"), email = "f.thiery@leiza.de"),
+             person("Allard", "Mees", role = "ctb", comment = "R script of the ADP service this package is derived from"))
+Description: Turns a table of counts (types by units) and a list of dates into an AGT file,
+    the input of the Alligator (seriation to interval algebra). Correspondence analysis
+    after Benzecri, in base R only: the singular value decomposition is svd(), the
+    coordinates are the same as those of FactoMineR::CA(), and the sign of every axis
+    is fixed so that the result is the same on every machine and in the Python and
+    JavaScript versions of alligator-ca.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Suggests: ca, FactoMineR
+URL: https://github.com/alpaca-fair-framework/alligator-ca
+BugReports: https://github.com/alpaca-fair-framework/alligator-ca/issues

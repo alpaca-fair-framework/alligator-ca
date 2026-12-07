@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "alligator-ca: correspondence analysis for the Alligator (step 1)"
+version: 0.1.0
+type: software
+license: MIT
+repository-code: "https://github.com/alpaca-fair-framework/alligator-ca"
+authors:
+  - family-names: Thiery
+    given-names: Florian
+    affiliation: "LEIZA - Leibniz-Zentrum für Archäologie"
+  - family-names: Mees
+    given-names: Allard
+    affiliation: "LEIZA - Leibniz-Zentrum für Archäologie"
+abstract: "Correspondence analysis of archaeological count tables, written as an AGT file for the Alligator. R, Python and JavaScript, tested against shared golden files."
+keywords: ["correspondence analysis", "seriation", "archaeology", "alligator", "AMT"]

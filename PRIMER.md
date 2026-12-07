@@ -1,0 +1,88 @@
+# Primer — alligator-ca
+
+Arbeitsplan für Schritt 1 des Alpaka-Frameworks: die Korrespondenzanalyse, die aus Zähltabelle und Datierungen
+eine AGT-Datei macht. Dieses Repository ist der Ausgangspunkt („Spin-off") für Schritt 1; Schritt 2 liegt in
+[alligator-engine](https://github.com/alpaca-fair-framework/alligator-engine), Schritt 3 in AMT.engine.
+
+**So wird es benutzt.** In jedem Chat vollständig hochladen, dann genügt ein Satz: „Wir machen C2." Teil A gilt
+immer, Teil B ist die Übersicht, Teil C beschreibt den einzelnen Schritt.
+
+---
+
+# Teil A — Immer gültig
+
+## A1. Ausgangslage
+
+| Was | Wo | Rolle |
+|---|---|---|
+| R-Skripte des ADP-Dienstes (Allard Mees) | `R/` | Ursprung; bleiben unverändert (`ca::ca()`, ChronoCongo-Skripte mit FactoMineR) |
+| Beispieldaten, Formatbeschreibung | `data/`, `data/_format/agt.md` | bleiben |
+| Python-Fassung | `python/` | aus `alligator-engine/py/alligator/ca.py`, ohne Abhängigkeiten |
+| R-Paket `alligatorca` | `r-package/` | reines base-R (`svd()`), RStudio-Skript unter `inst/rstudio/` |
+| JavaScript-Modul | `js/` | ES-Modul ohne Abhängigkeit, Browser und Node |
+| Gold-Dateien | `golden/` | romanempire, potterlimes, zwei kleine Fälle; gemeinsame Wahrheit aller drei |
+| Spezifikation | `spec/SPEC.md` | Mathematik, Optionen, AGT-Format, bekannte Unterschiede |
+
+**Befunde (geprüft 2026-12-07).** R-Fassung stimmt mit `ca::ca()` und `FactoMineR::CA()` auf 1e-8 überein (bis
+aufs Vorzeichen); alle drei Sprachen reproduzieren die Gold-Dateien innerhalb 1e-4. Die R-Version liest keine
+Felder mit Zeilenumbruch in Anführungszeichen (Python und JavaScript schon).
+
+## A2. Zielbild
+
+    counts.csv + dates.csv ──► alligator-ca (R | Python | JS) ──► data.agt ──► alligator-engine ──► AMT.engine
+
+Eigenschaften: (1) dieselbe Eingabe ergibt in allen drei Sprachen dieselbe AGT-Datei (Datenblock, 1e-4);
+(2) kein Zeitstempel in der Ausgabe, zweimal laufen lassen ergibt dieselben Bytes; (3) keine Abhängigkeiten
+im Kern; (4) jede Option heißt in allen Sprachen gleich (snake_case).
+
+## A3. Querschnittsregeln
+
+* Britisches Englisch in Code, README, Spezifikation; Deutsch nur im PRIMER.
+* Python ist die Referenz; `python tools/make_golden.py` schreibt die Gold-Dateien, nichts anderes.
+* Eine Änderung an Mathematik oder Optionen ändert zuerst `spec/SPEC.md`, dann alle drei Sprachen.
+* Windows-Befehle in einer Zeile mit `&&`.
+
+## A4. Beschlusslage
+
+| Frage | Beschluss | seit |
+|---|---|---|
+| Wer führt: alligator-engine oder alligator-ca? | alligator-ca; `ca.py` zieht hierher, alligator-engine übernimmt es später per pip/Kopie und verlinkt hierher | 2026-12-07 |
+| R-Kern | reines base-R (eigene CA über `svd()`, gleiche Mathematik, Vorzeichenregel); `ca` und FactoMineR nur als Gegenprobe (Suggests) | 2026-12-07 |
+| JavaScript | reines JS, keine Abhängigkeit, ES-Modul, Jacobi 1:1 aus Python, kein Pyodide | 2026-12-07 |
+| Gleichheit über Sprachen | gemeinsame Gold-Dateien (romanempire, potterlimes), Toleranz 1e-4, Vorzeichen: größter Betrag je Achse positiv | 2026-12-07 |
+| Ordnername des R-Pakets | `r-package/` (nicht `r/`), weil `R/` mit den Altskripten unter Windows nicht von `r/` zu unterscheiden wäre | 2026-12-07 Vorschlag |
+| Provenienz | `software.name = alligator-ca`, eigene Version, `software.language` je Sprache | 2026-12-07 Vorschlag |
+
+# Teil B — Übersicht
+
+| Schritt | Inhalt | Status |
+|---|---|---|
+| C1 | Python, R, JavaScript, Gold-Dateien, Spezifikation, Tests | erledigt 2026-12-07 |
+| C2 | Verlinkung aus alligator-engine (README, Startseite, PRIMER) als Spin-off für Schritt 1 | offen |
+| C3 | alligator-engine nutzt `alligator_ca` statt eigener `ca.py` | offen |
+| C4 | Browser-Demo (GitHub Pages) mit dem JS-Modul | offen |
+| C5 | R-Paket für CRAN vorbereiten (Vignette, testthat, `R CMD check` ohne Hinweise) | offen |
+| C6 | Alte R-Skripte nach `legacy-r/` verschieben (`git mv R legacy-r`) | offen, nur von Hand |
+
+# Teil C — Die Schritte
+
+## C1. Python, R, JavaScript (erledigt 2026-12-07)
+
+Siehe A1 und `PATCH-README`. Tests: `pytest` (8), `node --test` (6), `Rscript r-package/tests/golden.R`,
+`crosscheck.R`, `R CMD check`.
+
+## C2. Verlinkung aus alligator-engine
+
+README-Absatz „Schritt 1 (Korrespondenzanalyse) steht im Spin-off alligator-ca", Link auf der Startseite
+(Deutsch und Englisch), Eintrag im PRIMER von alligator-engine.
+
+## C3. alligator-engine nutzt alligator_ca
+
+`alligator_ca` als Abhängigkeit oder Kopie; die Tests von alligator-engine (`tests/test_ca.py`) bleiben als
+Gegenprobe; Provenienz-Name in den Gold-Dateien der Engine anpassen.
+
+# Teil D — Offene Punkte
+
+* Browser-Demo (C4): Ein-Datei-Seite mit `alligator-ca.mjs`, Drag-and-drop von counts/dates, Download der AGT-Datei.
+* R: Felder mit Zeilenumbruch in Anführungszeichen; `testthat`-Tests für CRAN.
+* Wo liegt die Dokumentation für Nutzer des ADP-Dienstes (Verweis auf `www4.leiza.de/adp/`)?
