@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alligator-ca: correspondence analysis to AGT in your browser</title>
+<meta name="description" content="Step 1 of the Alligator in the browser: a table of counts and a list of dates become an AGT file. Nothing is sent anywhere.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<header class="bar"><div class="in">
+<h1>alligator-ca <small>v<span id="version"></span></small> &middot; <span data-l="en">Correspondence analysis &rarr; AGT</span><span data-l="de">Korrespondenzanalyse &rarr; AGT</span></h1>
+<a href="https://github.com/alpaca-fair-framework/alligator-ca">GitHub</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-ca/blob/main/spec/SPEC.md" data-l="en">Specification</a><a href="https://github.com/alpaca-fair-framework/alligator-ca/blob/main/spec/SPEC.md" data-l="de">Spezifikation</a>
+<a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>
+<button type="button" id="lang-toggle" aria-label="Language">Deutsch</button>
+</div></header>
+<main>
+<p class="note" data-l="en">Step 1 of the Alligator: a table of counts (types by units) and the dates of some of them become an <b>AGT file</b>, the input of step 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Everything runs in your browser with the JavaScript version of alligator-ca; nothing is sent anywhere. The same method exists for R (RStudio) and Python.</p>
+<p class="note" data-l="de">Schritt 1 des Alligators: eine Zähltabelle (Typen mal Units) und die Datierungen einiger davon werden zu einer <b>AGT-Datei</b>, der Eingabe von Schritt 2 in <a href="https://alpaca-fair-framework.github.io/alligator-engine/">alligator-engine</a>. Alles läuft in deinem Browser mit der JavaScript-Fassung von alligator-ca; nichts wird gesendet. Dieselbe Methode gibt es für R (RStudio) und Python.</p>
+
+<h2><span data-l="en">1 Input</span><span data-l="de">1 Eingabe</span></h2>
+<div class="row">
+<span data-l="en">Examples:</span><span data-l="de">Beispiele:</span>
+<button type="button" class="btn alt" data-example="romanempire">romanempire</button>
+<button type="button" class="btn alt" data-example="potterlimes">potterlimes</button>
+<button type="button" class="btn alt" id="clear"><span data-l="en">Clear</span><span data-l="de">Leeren</span></button>
+<label><span data-l="en">Name of the data set</span><span data-l="de">Name des Datensatzes</span> <input type="text" id="name" placeholder="mydata" size="16"></label>
+</div>
+<div class="grid">
+<div class="drop" id="drop-counts">
+<h3><span data-l="en">Counts</span><span data-l="de">Zähltabelle</span></h3>
+<p class="note" data-l="en">List (type, unit, count) or matrix; drop a file, choose one or paste.</p>
+<p class="note" data-l="de">Liste (Typ, Unit, Anzahl) oder Matrix; Datei hierher ziehen, auswählen oder einfügen.</p>
+<textarea id="counts" spellcheck="false" aria-label="counts" wrap="off"></textarea>
+<div class="row"><label class="btn alt"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
+</div>
+<div class="drop" id="drop-dates">
+<h3><span data-l="en">Dates</span><span data-l="de">Datierungen</span></h3>
+<p class="note" data-l="en">Header <code>name,from,to,fixed</code>. Leave empty to get a form to fill in.</p>
+<p class="note" data-l="de">Kopfzeile <code>name,from,to,fixed</code>. Leer lassen ergibt ein auszufüllendes Formular.</p>
+<textarea id="dates" spellcheck="false" aria-label="dates" wrap="off"></textarea>
+<div class="row"><label class="btn alt"><span data-l="en">Choose a file</span><span data-l="de">Datei wählen</span><input type="file" accept=".csv,.tsv,.txt,text/*" hidden></label></div>
+</div>
+</div>
+
+<h2><span data-l="en">2 Settings</span><span data-l="de">2 Einstellungen</span></h2>
+<fieldset id="options"><legend><span data-l="en">The options of the specification</span><span data-l="de">Die Optionen der Spezifikation</span></legend>
+<div class="opts">
+<label><span data-l="en">Layout of the counts</span><span data-l="de">Aufbau der Zähltabelle</span><select id="layout"><option value="list">list: type, unit, count</option><option value="matrix">matrix</option></select></label>
+<label><span data-l="en">Field separator</span><span data-l="de">Feldtrenner</span><select id="separator"><option value="tab">tab</option><option value="comma">comma</option><option value="semicolon">semicolon</option><option value="space">space</option></select></label>
+<label><span data-l="en">Text delimiter</span><span data-l="de">Textbegrenzer</span><select id="quote"><option value="double">"</option><option value="single">'</option><option value="none">none</option></select></label>
+<label><span data-l="en">First line is a header</span><span data-l="de">Erste Zeile ist Kopfzeile</span><select id="header"><option value="detect">detect</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label class="inline"><input type="checkbox" id="swap"> <span data-l="en">Swap type and unit</span><span data-l="de">Typ und Unit vertauschen</span></label>
+<label><span data-l="en">Minimum units per type</span><span data-l="de">Mindestzahl Units je Typ</span><input type="number" id="min_types" min="1" value="1"></label>
+<label><span data-l="en">Minimum types per unit</span><span data-l="de">Mindestzahl Typen je Unit</span><input type="number" id="min_units" min="1" value="1"></label>
+<label><span data-l="en">Repeated type/unit pairs</span><span data-l="de">Wiederholte Paare Typ/Unit</span><select id="duplicates"><option value="last">last wins (as the R script)</option><option value="sum">sum</option></select></label>
+<label><span data-l="en">Points written</span><span data-l="de">Geschriebene Punkte</span><select id="coords"><option value="both">both (types and units)</option><option value="row">row (types)</option><option value="col">col (units)</option></select></label>
+<label><span data-l="en">Sign of the axes</span><span data-l="de">Vorzeichen der Achsen</span><select id="sign"><option value="maxabs">maxabs (largest value positive)</option><option value="none">none (as the solver returns)</option></select></label>
+<label><span data-l="en">Weights of the axes</span><span data-l="de">Gewichte der Achsen</span><select id="weights"><option value="eigen">eigenvalues</option><option value="equal">equal (1|1|1)</option></select></label>
+<label><span data-l="en">Value for a floating date</span><span data-l="de">Wert für ein offenes Datum</span><input type="text" id="floating_value" value="9999" size="8"></label>
+<label><span data-l="en">Decimals of the coordinates</span><span data-l="de">Nachkommastellen der Koordinaten</span><input type="number" id="precision" min="0" max="10" value="4"></label>
+<label class="inline"><input type="checkbox" id="embed" checked> <span data-l="en">Append the provenance record</span><span data-l="de">Provenienz-Block anhängen</span></label>
+</div>
+<div class="row"><button type="button" class="btn run" id="run"><span data-l="en">Run the correspondence analysis</span><span data-l="de">Korrespondenzanalyse durchführen</span></button>
+<span class="note" data-l="en">The result updates as you change an input or a setting.</span><span class="note" data-l="de">Das Ergebnis folgt jeder Änderung an Eingabe oder Einstellung.</span></div>
+</fieldset>
+
+<div id="error" role="alert"></div>
+<div id="warnings"></div>
+
+<div id="result" hidden>
+<h2><span data-l="en">3 Result</span><span data-l="de">3 Ergebnis</span></h2>
+<div class="grid">
+<div class="card"><table class="sum" id="summary"></table>
+<div id="dropped-box" hidden><details><summary id="dropped-sum"></summary><ul id="dropped"></ul></details></div></div>
+<div class="card" id="plot-card"><div id="plot"></div><div class="row"><button type="button" class="btn alt" id="dl-svg"><span data-l="en">Download SVG</span><span data-l="de">SVG herunterladen</span></button></div></div>
+</div>
+<h3 id="agt-title"></h3>
+<pre id="agt"></pre>
+<div class="row"><button type="button" class="btn" id="dl-agt"></button></div>
+</div>
+</main>
+<footer><span data-l="en">MIT licence &middot; LEIZA &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; coordinates agree with the Python and R versions within 1e-4 (golden files).</span><span data-l="de">MIT-Lizenz &middot; LEIZA &middot; Florian Thiery, Sophie C. Schmidt, Allard W. Mees &middot; Koordinaten stimmen mit der Python- und R-Fassung auf 1e-4 überein (Gold-Dateien).</span></footer>
+<script type="module" src="assets/demo.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ jobs:
       - run: pip install -e "python[test]" ruff
       - run: ruff check python tools
       - run: python tools/make_golden.py && git diff --exit-code golden
+      - run: python tools/sync_docs.py && git diff --exit-code docs
       - run: cd python && pytest -q
   r:
     runs-on: ubuntu-latest

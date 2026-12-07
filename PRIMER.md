@@ -52,6 +52,7 @@ im Kern; (4) jede Option heißt in allen Sprachen gleich (snake_case).
 | Gleichheit über Sprachen | gemeinsame Gold-Dateien (romanempire, potterlimes), Toleranz 1e-4, Vorzeichen: größter Betrag je Achse positiv | 2026-12-07 |
 | Ordnername des R-Pakets | `r-package/` (nicht `r/`), weil `R/` mit den Altskripten unter Windows nicht von `r/` zu unterscheiden wäre | 2026-12-07 Vorschlag |
 | Tags und Changelog | rückwirkende Tags `v0.0.1` (2021-05-27, 5a6ef38), `v0.0.2` (2022-07-29, d6adefc), `v0.1.0` (Commit nach der CI-Korrektur); Changelog aus der Git-Historie, Sophie liest gegen; Sophie C. Schmidt als Autorin | 2026-12-07 |
+| Browser-Demo | Seite in `docs/` (GitHub Pages aus `/docs`), zweisprachig EN/DE in der Optik der Engine, alle Optionen als Formular, Ein-/Ausgabe per Datei, Text oder Drag-and-drop, 2D-Plot als SVG, AGT zum Herunterladen. Das JS-Modul liegt als **Kopie** in `docs/assets/`, erzeugt von `tools/sync_docs.py`; Node-Test und CI prüfen, dass sie dem Original gleicht | 2026-12-07 |
 | Provenienz | `software.name = alligator-ca`, eigene Version, `software.language` je Sprache | 2026-12-07 Vorschlag |
 
 # Teil B — Übersicht
@@ -61,7 +62,7 @@ im Kern; (4) jede Option heißt in allen Sprachen gleich (snake_case).
 | C1 | Python, R, JavaScript, Gold-Dateien, Spezifikation, Tests | erledigt 2026-12-07 |
 | C2 | Verlinkung aus alligator-engine (README, Startseite, PRIMER) als Spin-off für Schritt 1 | offen |
 | C3 | alligator-engine nutzt `alligator_ca` statt eigener `ca.py` | offen |
-| C4 | Browser-Demo (GitHub Pages) mit dem JS-Modul | offen |
+| C4 | Browser-Demo (GitHub Pages) mit dem JS-Modul | erledigt 2026-12-07 (Pages von Hand einschalten) |
 | C5 | R-Paket für CRAN vorbereiten (Vignette, testthat, `R CMD check` ohne Hinweise) | offen |
 | C6 | Alte R-Skripte nach `legacy-r/` verschieben (`git mv R legacy-r`) | offen, nur von Hand |
 
@@ -84,6 +85,6 @@ Gegenprobe; Provenienz-Name in den Gold-Dateien der Engine anpassen.
 
 # Teil D — Offene Punkte
 
-* Browser-Demo (C4): Ein-Datei-Seite mit `alligator-ca.mjs`, Drag-and-drop von counts/dates, Download der AGT-Datei.
+* Browser-Demo: Pages in den Repo-Einstellungen einschalten (Branch `main`, Ordner `/docs`); danach im Browser mit den Beispielen und eigenen Dateien ausprobieren.
 * R: Felder mit Zeilenumbruch in Anführungszeichen; `testthat`-Tests für CRAN.
 * Wo liegt die Dokumentation für Nutzer des ADP-Dienstes (Verweis auf `www4.leiza.de/adp/`)?

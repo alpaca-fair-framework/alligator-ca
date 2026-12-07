@@ -4,6 +4,13 @@ Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [S
 The two versions before 0.1.0 are set retrospectively (tags `v0.0.1`, `v0.0.2`) from the Git history of the
 repository, formerly `RGZM/alligator-ca`, now `alpaca-fair-framework/alligator-ca`.
 
+## [Unreleased]
+
+### Added
+
+* Browser demo in `docs/` (GitHub Pages): counts and dates in, all options of the specification, summary, 2D plot, AGT file for download; English and German.
+* `tools/sync_docs.py` copies the JavaScript module and the examples into `docs/`; the CI run checks that nothing drifts. Node tests for the page's plot and copies.
+
 ## [0.1.0] – 2026-12-07
 
 Step 1 of the Alligator in three languages, with shared golden files.

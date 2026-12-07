@@ -21,6 +21,13 @@ same [golden files](golden): the romanempire and potterlimes data of alligator-e
 case, coordinates equal within 1e-4, the sign of every axis fixed (largest absolute value positive). The R version
 agrees with `ca` and `FactoMineR::CA()` to 1e-8.
 
+## In the browser
+
+**[https://alpaca-fair-framework.github.io/alligator-ca/](https://alpaca-fair-framework.github.io/alligator-ca/)**: the JavaScript version as a web page. Drop or paste the counts and the dates, set the
+options of the specification, read the result (summary, 2D plot of the first two axes, the AGT file) and download it. English and German;
+nothing is sent anywhere. The page lives in [`docs/`](docs); `python tools/sync_docs.py` copies the module and the examples there.
+Locally it has to be served (`python -m http.server -d docs`), because browsers do not load modules from files.
+
 ## R (RStudio)
 
 Open [`r-package/inst/rstudio/alligator_ca_rstudio.R`](r-package/inst/rstudio/alligator_ca_rstudio.R), set the file
