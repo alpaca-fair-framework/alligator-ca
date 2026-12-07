@@ -1,5 +1,7 @@
 # alligator-ca
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24950475.svg)](https://doi.org/10.5281/zenodo.24950475)
+
 Step 1 of the [Alligator](https://github.com/alpaca-fair-framework/alligator-engine): **correspondence
 analysis**. A table of counts (types by units) and a list of dates become an **AGT file**, the input of
 the transformation to interval algebra (step 2, in alligator-engine) and of the AMT output (step 3,
@@ -70,4 +72,4 @@ it from this repository.
 
 ## Licence and citation
 
-MIT, see [LICENSE](LICENSE). Citation: [CITATION.cff](CITATION.cff).
+MIT, see [LICENSE](LICENSE). Citation: [CITATION.cff](CITATION.cff). Every version is archived on Zenodo; the DOI [10.5281/zenodo.24950475](https://doi.org/10.5281/zenodo.24950475) always resolves to the latest version, version 0.1.0 is [10.5281/zenodo.24950476](https://doi.org/10.5281/zenodo.24950476).

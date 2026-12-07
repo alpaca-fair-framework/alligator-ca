@@ -6,6 +6,11 @@ date-released: 2026-12-07
 type: software
 license: MIT
 repository-code: "https://github.com/alpaca-fair-framework/alligator-ca"
+doi: "10.5281/zenodo.24950475"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24950476"
+    description: "Version 0.1.0"
 authors:
   - family-names: Thiery
     given-names: Florian
